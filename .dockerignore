@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+
+bin/
+tmp/
+coverage/
+coverage.txt
+*.test
+*.out
+*.log
+
+.idea/
+.vscode/
+.DS_Store

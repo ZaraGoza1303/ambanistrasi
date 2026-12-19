@@ -1,0 +1,31 @@
+package routes
+
+import (
+	"ambanistrasi/src/container"
+	"ambanistrasi/src/middleware"
+
+	"github.com/gin-gonic/gin"
+)
+
+func Register(router *gin.Engine, c *container.Container, auth *middleware.AuthMiddleware) {
+	router.GET("/health", c.HealthController.Check)
+
+	api := router.Group("/api")
+
+	RegisterAuth(api, c.AuthController, auth)
+
+	protected := api.Group("")
+	protected.Use(auth.Authenticate())
+	{
+		RegisterUser(protected, c.UserController)
+		RegisterAcademicYear(protected, c.AcademicYearController)
+		RegisterSubject(protected, c.SubjectController)
+		RegisterClassroom(protected, c.ClassroomController)
+		RegisterAssignment(protected, c.AssignmentController)
+		RegisterComponent(protected, c.ComponentController)
+		RegisterRubric(protected, c.RubricController)
+		RegisterAdministration(protected, c.AdministrationController)
+		RegisterSupervision(protected, c.SupervisionController)
+		RegisterReport(protected, c.ReportController)
+	}
+}
