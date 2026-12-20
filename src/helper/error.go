@@ -51,8 +51,16 @@ func NotFound(message string) *AppError {
 	return NewAppError(http.StatusNotFound, message)
 }
 
+func Conflict(message string) *AppError {
+	return NewAppError(http.StatusConflict, message)
+}
+
 func Unauthorized(message string) *AppError {
 	return NewAppError(http.StatusUnauthorized, message)
+}
+
+func Forbidden(message string) *AppError {
+	return NewAppError(http.StatusForbidden, message)
 }
 
 func Internal(message string) *AppError {

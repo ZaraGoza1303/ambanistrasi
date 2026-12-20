@@ -6,6 +6,7 @@
 
 bin/
 tmp/
+uploads/
 coverage/
 coverage.txt
 *.test

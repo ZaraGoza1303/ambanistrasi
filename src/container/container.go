@@ -22,8 +22,10 @@ type Container struct {
 	AuthRepository           repositories.AuthRepository
 	SessionRepository        repositories.SessionRepository
 	UserRepository           repositories.UserRepository
+	SchoolProfileRepository  repositories.SchoolProfileRepository
 	AcademicYearRepository   repositories.AcademicYearRepository
 	SubjectRepository        repositories.SubjectRepository
+	ClassLevelRepository     repositories.ClassLevelRepository
 	ClassroomRepository      repositories.ClassroomRepository
 	AssignmentRepository     repositories.AssignmentRepository
 	ComponentRepository      repositories.ComponentRepository
@@ -35,8 +37,10 @@ type Container struct {
 	// Services
 	AuthService           services.AuthService
 	UserService           services.UserService
+	SchoolProfileService  services.SchoolProfileService
 	AcademicYearService   services.AcademicYearService
 	SubjectService        services.SubjectService
+	ClassLevelService     services.ClassLevelService
 	ClassroomService      services.ClassroomService
 	AssignmentService     services.AssignmentService
 	ComponentService      services.ComponentService
@@ -48,8 +52,10 @@ type Container struct {
 	// Controllers
 	AuthController           *controllers.AuthController
 	UserController           *controllers.UserController
+	SchoolProfileController  *controllers.SchoolProfileController
 	AcademicYearController   *controllers.AcademicYearController
 	SubjectController        *controllers.SubjectController
+	ClassLevelController     *controllers.ClassLevelController
 	ClassroomController      *controllers.ClassroomController
 	AssignmentController     *controllers.AssignmentController
 	ComponentController      *controllers.ComponentController
@@ -67,8 +73,10 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 	authRepo := repositories.NewAuthRepository(db)
 	sessionRepo := repositories.NewSessionRepository(rdb)
 	userRepo := repositories.NewUserRepository(db)
+	schoolProfileRepo := repositories.NewSchoolProfileRepository(db)
 	academicYearRepo := repositories.NewAcademicYearRepository(db)
 	subjectRepo := repositories.NewSubjectRepository(db)
+	classLevelRepo := repositories.NewClassLevelRepository(db)
 	classroomRepo := repositories.NewClassroomRepository(db)
 	assignmentRepo := repositories.NewAssignmentRepository(db)
 	componentRepo := repositories.NewComponentRepository(db)
@@ -80,8 +88,10 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 	// Services
 	authService := services.NewAuthService(authRepo, sessionRepo, jwtManager)
 	userService := services.NewUserService(userRepo)
+	schoolProfileService := services.NewSchoolProfileService(schoolProfileRepo)
 	academicYearService := services.NewAcademicYearService(academicYearRepo)
 	subjectService := services.NewSubjectService(subjectRepo)
+	classLevelService := services.NewClassLevelService(classLevelRepo)
 	classroomService := services.NewClassroomService(classroomRepo)
 	assignmentService := services.NewAssignmentService(assignmentRepo)
 	componentService := services.NewComponentService(componentRepo)
@@ -99,8 +109,10 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 		AuthRepository:           authRepo,
 		SessionRepository:        sessionRepo,
 		UserRepository:           userRepo,
+		SchoolProfileRepository:  schoolProfileRepo,
 		AcademicYearRepository:   academicYearRepo,
 		SubjectRepository:        subjectRepo,
+		ClassLevelRepository:     classLevelRepo,
 		ClassroomRepository:      classroomRepo,
 		AssignmentRepository:     assignmentRepo,
 		ComponentRepository:      componentRepo,
@@ -111,8 +123,10 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 
 		AuthService:           authService,
 		UserService:           userService,
+		SchoolProfileService:  schoolProfileService,
 		AcademicYearService:   academicYearService,
 		SubjectService:        subjectService,
+		ClassLevelService:     classLevelService,
 		ClassroomService:      classroomService,
 		AssignmentService:     assignmentService,
 		ComponentService:      componentService,
@@ -123,8 +137,10 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 
 		AuthController:           controllers.NewAuthController(authService),
 		UserController:           controllers.NewUserController(userService),
+		SchoolProfileController:  controllers.NewSchoolProfileController(schoolProfileService),
 		AcademicYearController:   controllers.NewAcademicYearController(academicYearService),
 		SubjectController:        controllers.NewSubjectController(subjectService),
+		ClassLevelController:     controllers.NewClassLevelController(classLevelService),
 		ClassroomController:      controllers.NewClassroomController(classroomService),
 		AssignmentController:     controllers.NewAssignmentController(assignmentService),
 		ComponentController:      controllers.NewComponentController(componentService),

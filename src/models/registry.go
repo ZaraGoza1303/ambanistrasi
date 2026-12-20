@@ -4,8 +4,10 @@ package models
 func All() []any {
 	return []any{
 		&User{},
+		&SchoolProfile{},
 		&AcademicYear{},
 		&Subject{},
+		&ClassLevel{},
 		&Classroom{},
 		&TeachingAssignment{},
 		&Component{},

@@ -23,6 +23,8 @@ RUN apk add --no-cache ca-certificates tzdata \
 
 COPY --from=builder /app/bin/ambanistrasi ./ambanistrasi
 
+RUN mkdir -p /app/uploads && chown -R app:app /app/uploads
+
 ENV TZ=Asia/Jakarta
 
 USER app

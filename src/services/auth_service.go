@@ -5,6 +5,7 @@ import (
 
 	"ambanistrasi/src/dto"
 	"ambanistrasi/src/helper"
+	"ambanistrasi/src/models"
 	"ambanistrasi/src/repositories"
 
 	"github.com/google/uuid"
@@ -60,23 +61,8 @@ func (s *authService) Login(ctx context.Context, req dto.LoginRequest) (*dto.Log
 			}
 
 			response := dto.LoginResponse{
-				User: dto.UserResponse{
-					ID:          existsUser.ID,
-					Name:        existsUser.Name,
-					Email:       existsUser.Email,
-					Role:        string(existsUser.Role),
-					NIP:         existsUser.NIP,
-					Phone:       existsUser.Phone,
-					AvatarURL:   existsUser.AvatarURL,
-					IsActive:    existsUser.IsActive,
-					LastLoginAt: existsUser.LastLoginAt,
-				},
-				Token: dto.TokenResponse{
-					AccessToken:      token.AccessToken,
-					AccessExpiresAt:  token.AccessExpiresAt,
-					RefreshToken:     token.RefreshToken,
-					RefreshExpiresAt: token.RefreshExpiresAt,
-				},
+				User:  *toUserResponse(existsUser),
+				Token: *toTokenResponse(token),
 			}
 
 			return &response, nil
@@ -114,14 +100,8 @@ func (s *authService) Refresh(ctx context.Context, req dto.RefreshTokenRequest) 
 			return nil, err
 		}
 
-		response := dto.TokenResponse{
-			AccessToken:      token.AccessToken,
-			AccessExpiresAt:  token.AccessExpiresAt,
-			RefreshToken:     token.RefreshToken,
-			RefreshExpiresAt: token.RefreshExpiresAt,
-		}
-
-		return &response, nil
+		response := toTokenResponse(token)
+		return response, nil
 	}
 
 	return nil, err
@@ -147,17 +127,29 @@ func (s *authService) Me(ctx context.Context, userID uuid.UUID) (*dto.UserRespon
 		return nil, err
 	}
 
-	response := dto.UserResponse{
-		ID:          existsUser.ID,
-		Name:        existsUser.Name,
-		Email:       existsUser.Email,
-		Role:        string(existsUser.Role),
-		NIP:         existsUser.NIP,
-		Phone:       existsUser.Phone,
-		AvatarURL:   existsUser.AvatarURL,
-		IsActive:    existsUser.IsActive,
-		LastLoginAt: existsUser.LastLoginAt,
-	}
+	response := toUserResponse(existsUser)
+	return response, nil
+}
 
-	return &response, nil
+func toTokenResponse(token *helper.TokenPair) *dto.TokenResponse {
+	return &dto.TokenResponse{
+		AccessToken:      token.AccessToken,
+		AccessExpiresAt:  token.AccessExpiresAt,
+		RefreshToken:     token.RefreshToken,
+		RefreshExpiresAt: token.RefreshExpiresAt,
+	}
+}
+
+func toUserResponse(user *models.User) *dto.UserResponse {
+	return &dto.UserResponse{
+		ID:          user.ID,
+		Name:        user.Name,
+		Email:       user.Email,
+		Role:        string(user.Role),
+		NIP:         user.NIP,
+		Phone:       user.Phone,
+		AvatarURL:   user.AvatarURL,
+		IsActive:    user.IsActive,
+		LastLoginAt: user.LastLoginAt,
+	}
 }

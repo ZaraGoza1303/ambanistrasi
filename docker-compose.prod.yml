@@ -6,6 +6,8 @@ services:
     restart: unless-stopped
     ports:
       - "${APP_PORT:-8080}:${APP_PORT:-8080}"
+    volumes:
+      - uploads:/app/uploads
     environment:
       APP_NAME: ${APP_NAME:-ambanistrasi}
       APP_ENV: production
@@ -64,3 +66,4 @@ services:
 volumes:
   postgres_prod_data:
   redis_prod_data:
+  uploads:

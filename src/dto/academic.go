@@ -21,14 +21,14 @@ type AcademicYearResponse struct {
 
 type CreateAcademicYearRequest struct {
 	Name      string `json:"name" binding:"required,max=20"`
-	Semester  string `json:"semester" binding:"required,oneof=ganjil genap"`
+	Semester  string `json:"semester" binding:"required,max=20"`
 	StartDate string `json:"start_date" binding:"required,datetime=2006-01-02"`
 	EndDate   string `json:"end_date" binding:"required,datetime=2006-01-02"`
 }
 
 type UpdateAcademicYearRequest struct {
 	Name      string `json:"name" binding:"omitempty,max=20"`
-	Semester  string `json:"semester" binding:"omitempty,oneof=ganjil genap"`
+	Semester  string `json:"semester" binding:"omitempty,max=20"`
 	StartDate string `json:"start_date" binding:"omitempty,datetime=2006-01-02"`
 	EndDate   string `json:"end_date" binding:"omitempty,datetime=2006-01-02"`
 }
@@ -63,6 +63,7 @@ type UpdateSubjectRequest struct {
 type ClassroomResponse struct {
 	ID                uuid.UUID  `json:"id"`
 	Name              string     `json:"name"`
+	ClassLevelID      uuid.UUID  `json:"class_level_id"`
 	Level             string     `json:"level"`
 	Major             string     `json:"major"`
 	HomeroomTeacherID *uuid.UUID `json:"homeroom_teacher_id"`
@@ -73,14 +74,14 @@ type ClassroomResponse struct {
 
 type CreateClassroomRequest struct {
 	Name              string     `json:"name" binding:"required,max=50"`
-	Level             string     `json:"level" binding:"required,oneof=X XI XII"`
+	ClassLevelID      uuid.UUID  `json:"class_level_id" binding:"required"`
 	Major             string     `json:"major" binding:"omitempty,max=50"`
 	HomeroomTeacherID *uuid.UUID `json:"homeroom_teacher_id"`
 }
 
 type UpdateClassroomRequest struct {
 	Name              string     `json:"name" binding:"omitempty,max=50"`
-	Level             string     `json:"level" binding:"omitempty,oneof=X XI XII"`
+	ClassLevelID      *uuid.UUID `json:"class_level_id" binding:"omitempty"`
 	Major             string     `json:"major" binding:"omitempty,max=50"`
 	HomeroomTeacherID *uuid.UUID `json:"homeroom_teacher_id"`
 	IsActive          *bool      `json:"is_active"`
