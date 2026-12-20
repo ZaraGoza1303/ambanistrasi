@@ -104,6 +104,16 @@ func (s *authService) Refresh(ctx context.Context, req dto.RefreshTokenRequest) 
 			return nil, err
 		}
 
+		oldRefreshJTI := claims.ID
+		if err := s.sessionRepo.DeleteRefreshToken(ctx, oldRefreshJTI); err != nil {
+			return nil, err
+		}
+
+		newHashedToken := helper.HashToken(token.RefreshToken)
+		if err := s.sessionRepo.SaveRefreshToken(ctx, token.RefreshJTI, newHashedToken, s.jwt.RefreshTTL()); err != nil {
+			return nil, err
+		}
+
 		response := dto.TokenResponse{
 			AccessToken:      token.AccessToken,
 			AccessExpiresAt:  token.AccessExpiresAt,

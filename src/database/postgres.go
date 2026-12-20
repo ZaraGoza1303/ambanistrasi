@@ -56,7 +56,7 @@ func InitPostgres(cfg config.DB) (*gorm.DB, error) {
 	return db, nil
 }
 
-// Migrate menjalankan AutoMigrate (khusus development).
+// Migrate menjalankan AutoMigrate.
 func Migrate(db *gorm.DB) error {
 	return db.AutoMigrate(models.All()...)
 }
