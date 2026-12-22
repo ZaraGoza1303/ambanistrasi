@@ -5,6 +5,20 @@ import (
 	"ambanistrasi/src/models"
 )
 
+func ToClassroomResponse(classroom *models.Classroom) *dto.ClassroomResponse {
+	return &dto.ClassroomResponse{
+		ID:                classroom.ID,
+		Name:              classroom.Name,
+		ClassLevelID:      classroom.ClassLevelID,
+		Level:             classroom.ClassLevel.Name,
+		Major:             classroom.Major,
+		HomeroomTeacherID: classroom.HomeroomTeacherID,
+		IsActive:          classroom.IsActive,
+		CreatedAt:         classroom.CreatedAt,
+		UpdatedAt:         classroom.UpdatedAt,
+	}
+}
+
 func ToUserResponse(user *models.User) *dto.UserResponse {
 	return &dto.UserResponse{
 		ID:          user.ID,
