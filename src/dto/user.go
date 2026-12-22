@@ -1,6 +1,7 @@
 package dto
 
 import (
+	"mime/multipart"
 	"time"
 
 	"github.com/google/uuid"
@@ -36,6 +37,13 @@ type UpdateUserRequest struct {
 	NIP      string `json:"nip" binding:"omitempty,max=50"`
 	Phone    string `json:"phone" binding:"omitempty,max=30"`
 	IsActive *bool  `json:"is_active"`
+}
+
+type UpdateProfileRequest struct {
+	Name   *string               `form:"name" binding:"omitempty,min=2,max=150"`
+	Email  *string               `form:"email" binding:"omitempty,email"`
+	Phone  *string               `form:"phone" binding:"omitempty,max=30"`
+	Avatar *multipart.FileHeader `form:"avatar"`
 }
 
 type ChangePasswordRequest struct {

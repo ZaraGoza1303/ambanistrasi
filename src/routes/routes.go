@@ -11,12 +11,13 @@ func Register(router *gin.Engine, c *container.Container, auth *middleware.AuthM
 	router.GET("/health", c.HealthController.Check)
 
 	api := router.Group("/api")
-	RegisterAuth(api, c.AuthController, auth)
+	RegisterAuth(api, c.AuthController)
 
 	protected := api.Group("")
 	protected.Use(auth.Authenticate())
 	{
 		RegisterSchoolProfile(api, protected, c.SchoolProfileController)
+		RegisterProfile(protected, c.UserController)
 		RegisterUser(protected, c.UserController)
 		RegisterAcademicYear(protected, c.AcademicYearController)
 		RegisterSubject(protected, c.SubjectController)

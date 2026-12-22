@@ -115,6 +115,67 @@ func (ctl *UserController) Delete(c *gin.Context) {
 	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Berhasil menghapus user", nil))
 }
 
+func (ctl *UserController) GetProfile(c *gin.Context) {
+	userID, ok := helper.GetUserID(c)
+	if !ok {
+		appErr := helper.Unauthorized("Unauthorized")
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	data, err := ctl.service.GetProfile(c.Request.Context(), userID)
+	if err != nil {
+		appErr := helper.ToAppError(err)
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Berhasil mengambil data profil", data))
+}
+
+func (ctl *UserController) UpdateProfile(c *gin.Context) {
+	userID, ok := helper.GetUserID(c)
+	if !ok {
+		appErr := helper.Unauthorized("Unauthorized")
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	var req dto.UpdateProfileRequest
+	if err := helper.BindForm(c, &req); err != nil {
+		appErr := helper.ToAppError(err)
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	data, err := ctl.service.UpdateProfile(c.Request.Context(), userID, req)
+	if err != nil {
+		appErr := helper.ToAppError(err)
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Berhasil memperbarui data profil", data))
+}
+
+func (ctl *UserController) DeleteAvatar(c *gin.Context) {
+	userID, ok := helper.GetUserID(c)
+	if !ok {
+		appErr := helper.Unauthorized("Unauthorized")
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	data, err := ctl.service.DeleteAvatar(c.Request.Context(), userID)
+	if err != nil {
+		appErr := helper.ToAppError(err)
+		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
+		return
+	}
+
+	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Berhasil menghapus avatar", data))
+}
+
 func (ctl *UserController) ChangePassword(c *gin.Context) {
 	userID, ok := helper.GetUserID(c)
 	if !ok {

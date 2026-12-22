@@ -104,6 +104,37 @@ func TestProtectedEndpointWithoutToken(t *testing.T) {
 	}
 }
 
+func TestProfileEndpointWithoutToken(t *testing.T) {
+	app := newTestApp()
+	rec := doRequest(t, app, http.MethodGet, "/api/profile", "", "")
+
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	if res := decodeResponse(t, rec); res.Success {
+		t.Fatalf("expected success=false, body: %s", rec.Body.String())
+	}
+}
+
+func TestUserManagementRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodGet, "/api/users", "", pair.AccessToken)
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	if res := decodeResponse(t, rec); res.Success {
+		t.Fatalf("expected success=false, body: %s", rec.Body.String())
+	}
+}
+
 func TestLoginValidationError(t *testing.T) {
 	app := newTestApp()
 	rec := doRequest(t, app, http.MethodPost, "/api/auth/login", `{"email":"bukan-email"}`, "")

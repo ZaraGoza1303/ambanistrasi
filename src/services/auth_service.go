@@ -5,17 +5,13 @@ import (
 
 	"ambanistrasi/src/dto"
 	"ambanistrasi/src/helper"
-	"ambanistrasi/src/models"
 	"ambanistrasi/src/repositories"
-
-	"github.com/google/uuid"
 )
 
 type AuthService interface {
 	Login(ctx context.Context, req dto.LoginRequest) (*dto.LoginResponse, error)
 	Refresh(ctx context.Context, req dto.RefreshTokenRequest) (*dto.TokenResponse, error)
 	Logout(ctx context.Context, req dto.RefreshTokenRequest) error
-	Me(ctx context.Context, userID uuid.UUID) (*dto.UserResponse, error)
 }
 
 type authService struct {
@@ -61,7 +57,7 @@ func (s *authService) Login(ctx context.Context, req dto.LoginRequest) (*dto.Log
 			}
 
 			response := dto.LoginResponse{
-				User:  *toUserResponse(existsUser),
+				User:  *helper.ToUserResponse(existsUser),
 				Token: *toTokenResponse(token),
 			}
 
@@ -121,35 +117,11 @@ func (s *authService) Logout(ctx context.Context, req dto.RefreshTokenRequest) e
 	return nil
 }
 
-func (s *authService) Me(ctx context.Context, userID uuid.UUID) (*dto.UserResponse, error) {
-	existsUser, err := s.authRepo.FindUserByID(ctx, userID)
-	if err != nil {
-		return nil, err
-	}
-
-	response := toUserResponse(existsUser)
-	return response, nil
-}
-
 func toTokenResponse(token *helper.TokenPair) *dto.TokenResponse {
 	return &dto.TokenResponse{
 		AccessToken:      token.AccessToken,
 		AccessExpiresAt:  token.AccessExpiresAt,
 		RefreshToken:     token.RefreshToken,
 		RefreshExpiresAt: token.RefreshExpiresAt,
-	}
-}
-
-func toUserResponse(user *models.User) *dto.UserResponse {
-	return &dto.UserResponse{
-		ID:          user.ID,
-		Name:        user.Name,
-		Email:       user.Email,
-		Role:        string(user.Role),
-		NIP:         user.NIP,
-		Phone:       user.Phone,
-		AvatarURL:   user.AvatarURL,
-		IsActive:    user.IsActive,
-		LastLoginAt: user.LastLoginAt,
 	}
 }

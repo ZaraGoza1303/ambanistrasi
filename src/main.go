@@ -67,8 +67,10 @@ func main() {
 	)
 	app.MaxMultipartMemory = 8 << 20
 
-	if err := os.MkdirAll("uploads/school", 0o755); err != nil {
-		log.Fatalf("gagal menyiapkan folder uploads: %v", err)
+	for _, dir := range []string{"uploads/school", "uploads/avatars"} {
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			log.Fatalf("gagal menyiapkan folder uploads: %v", err)
+		}
 	}
 	app.Static("/uploads", "./uploads")
 

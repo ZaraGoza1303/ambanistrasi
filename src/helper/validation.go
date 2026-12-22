@@ -53,6 +53,16 @@ func BindJSON(c *gin.Context, dst any) error {
 	return nil
 }
 
+func BindForm(c *gin.Context, dst any) error {
+	InitValidator()
+
+	if err := c.ShouldBind(dst); err != nil {
+		return toBindingError(err)
+	}
+
+	return nil
+}
+
 func BindQuery(c *gin.Context, dst any) error {
 	InitValidator()
 

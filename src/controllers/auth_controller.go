@@ -70,21 +70,3 @@ func (ctl *AuthController) Logout(c *gin.Context) {
 
 	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Logout berhasil", nil))
 }
-
-func (ctl *AuthController) Me(c *gin.Context) {
-	userID, ok := helper.GetUserID(c)
-	if !ok {
-		appErr := helper.Unauthorized("Unauthorized")
-		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
-		return
-	}
-
-	res, err := ctl.service.Me(c.Request.Context(), userID)
-	if err != nil {
-		appErr := helper.ToAppError(err)
-		c.JSON(appErr.Code, dto.SendErrorResponse(appErr.Message, appErr.Errors))
-		return
-	}
-
-	c.JSON(http.StatusOK, dto.SendSuccessfulResponse("Berhasil mengambil data profil", res))
-}
