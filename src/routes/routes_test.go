@@ -167,3 +167,67 @@ func TestSubjectManagementRequiresAdmin(t *testing.T) {
 		t.Fatalf("expected success=false, body: %s", rec.Body.String())
 	}
 }
+
+func TestAcademicYearManagementRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodPost, "/api/academic-years", `{}`, pair.AccessToken)
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+
+	if res := decodeResponse(t, rec); res.Success {
+		t.Fatalf("expected success=false, body: %s", rec.Body.String())
+	}
+}
+
+func TestAssignmentWriteRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodPost, "/api/assignments", `{}`, pair.AccessToken)
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestSupervisionFinalizeRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleSupervisor))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodPatch, "/api/supervisions/"+uuid.NewString()+"/finalize", `{}`, pair.AccessToken)
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestReportRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodGet, "/api/reports/administrations", "", pair.AccessToken)
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+}

@@ -5,6 +5,19 @@ import (
 	"ambanistrasi/src/models"
 )
 
+func ToAcademicYearResponse(year *models.AcademicYear) *dto.AcademicYearResponse {
+	return &dto.AcademicYearResponse{
+		ID:        year.ID,
+		Name:      year.Name,
+		Semester:  string(year.Semester),
+		StartDate: year.StartDate,
+		EndDate:   year.EndDate,
+		IsActive:  year.IsActive,
+		CreatedAt: year.CreatedAt,
+		UpdatedAt: year.UpdatedAt,
+	}
+}
+
 func ToSubjectResponse(subject *models.Subject) *dto.SubjectResponse {
 	return &dto.SubjectResponse{
 		ID:          subject.ID,

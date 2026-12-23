@@ -3,7 +3,6 @@ package repositories
 import (
 	"context"
 
-	"ambanistrasi/src/helper"
 	"ambanistrasi/src/models"
 
 	"github.com/google/uuid"
@@ -29,30 +28,76 @@ func NewAcademicYearRepository(db *gorm.DB) AcademicYearRepository {
 }
 
 func (r *academicYearRepository) FindAll(ctx context.Context) ([]models.AcademicYear, error) {
-	return nil, helper.NotImplemented("academic_year.FindAll")
+	var years []models.AcademicYear
+	if err := r.db.WithContext(ctx).
+		Order("is_active DESC, start_date DESC, name DESC").
+		Find(&years).Error; err != nil {
+		return nil, err
+	}
+
+	return years, nil
 }
 
 func (r *academicYearRepository) FindByID(ctx context.Context, id uuid.UUID) (*models.AcademicYear, error) {
-	return nil, helper.NotImplemented("academic_year.FindByID")
+	var year models.AcademicYear
+	if err := r.db.WithContext(ctx).Where("id = ?", id).First(&year).Error; err != nil {
+		return nil, err
+	}
+
+	return &year, nil
 }
 
 func (r *academicYearRepository) FindActive(ctx context.Context) (*models.AcademicYear, error) {
-	return nil, helper.NotImplemented("academic_year.FindActive")
+	var year models.AcademicYear
+	if err := r.db.WithContext(ctx).Where("is_active = ?", true).First(&year).Error; err != nil {
+		return nil, err
+	}
+
+	return &year, nil
 }
 
 func (r *academicYearRepository) Create(ctx context.Context, year *models.AcademicYear) error {
-	return helper.NotImplemented("academic_year.Create")
+	if err := r.db.WithContext(ctx).Create(year).Error; err != nil {
+		return err
+	}
+
+	return nil
 }
 
 func (r *academicYearRepository) Update(ctx context.Context, year *models.AcademicYear) error {
-	return helper.NotImplemented("academic_year.Update")
+	if err := r.db.WithContext(ctx).Save(year).Error; err != nil {
+		return err
+	}
+
+	return nil
 }
 
 func (r *academicYearRepository) Delete(ctx context.Context, id uuid.UUID) error {
-	return helper.NotImplemented("academic_year.Delete")
+	if err := r.db.WithContext(ctx).Delete(&models.AcademicYear{}, "id = ?", id).Error; err != nil {
+		return err
+	}
+
+	return nil
 }
 
 func (r *academicYearRepository) SetActive(ctx context.Context, id uuid.UUID) error {
-	// TODO: reset is_active lalu aktifkan id ini (transaksi).
-	return helper.NotImplemented("academic_year.SetActive")
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Model(&models.AcademicYear{}).
+			Where("is_active = ?", true).
+			Update("is_active", false).Error; err != nil {
+			return err
+		}
+
+		result := tx.Model(&models.AcademicYear{}).
+			Where("id = ?", id).
+			Update("is_active", true)
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected == 0 {
+			return gorm.ErrRecordNotFound
+		}
+
+		return nil
+	})
 }
