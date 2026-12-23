@@ -44,6 +44,21 @@ func ToClassroomResponse(classroom *models.Classroom) *dto.ClassroomResponse {
 	}
 }
 
+func ToRubricResponse(rubric *models.Rubric) *dto.RubricResponse {
+	return &dto.RubricResponse{
+		ID:          rubric.ID,
+		Name:        rubric.Name,
+		MinScore:    rubric.MinScore,
+		MaxScore:    rubric.MaxScore,
+		Predicate:   rubric.Predicate,
+		Description: rubric.Description,
+		Order:       rubric.Order,
+		IsActive:    rubric.IsActive,
+		CreatedAt:   rubric.CreatedAt,
+		UpdatedAt:   rubric.UpdatedAt,
+	}
+}
+
 func ToUserResponse(user *models.User) *dto.UserResponse {
 	return &dto.UserResponse{
 		ID:          user.ID,

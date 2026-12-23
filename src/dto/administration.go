@@ -91,22 +91,22 @@ type RubricResponse struct {
 }
 
 type CreateRubricRequest struct {
-	Name        string  `json:"name" binding:"required,max=100"`
-	MinScore    float64 `json:"min_score" binding:"required,gte=0,lte=100"`
-	MaxScore    float64 `json:"max_score" binding:"required,gte=0,lte=100"`
-	Predicate   string  `json:"predicate" binding:"required,max=20"`
-	Description string  `json:"description" binding:"omitempty,max=1000"`
-	Order       int     `json:"order" binding:"omitempty,gte=0"`
+	Name        string   `json:"name" binding:"required,max=100"`
+	MinScore    *float64 `json:"min_score" binding:"required,gte=0,lte=100"`
+	MaxScore    *float64 `json:"max_score" binding:"required,gte=0,lte=100"`
+	Predicate   string   `json:"predicate" binding:"required,max=20"`
+	Description string   `json:"description" binding:"omitempty,max=1000"`
+	Order       int      `json:"order" binding:"omitempty,gte=0"`
 }
 
 type UpdateRubricRequest struct {
-	Name        string  `json:"name" binding:"omitempty,max=100"`
-	MinScore    float64 `json:"min_score" binding:"omitempty,gte=0,lte=100"`
-	MaxScore    float64 `json:"max_score" binding:"omitempty,gte=0,lte=100"`
-	Predicate   string  `json:"predicate" binding:"omitempty,max=20"`
-	Description string  `json:"description" binding:"omitempty,max=1000"`
-	Order       int     `json:"order" binding:"omitempty,gte=0"`
-	IsActive    *bool   `json:"is_active"`
+	Name        string   `json:"name" binding:"omitempty,max=100"`
+	MinScore    *float64 `json:"min_score" binding:"omitempty,gte=0,lte=100"`
+	MaxScore    *float64 `json:"max_score" binding:"omitempty,gte=0,lte=100"`
+	Predicate   string   `json:"predicate" binding:"omitempty,max=20"`
+	Description string   `json:"description" binding:"omitempty,max=1000"`
+	Order       int      `json:"order" binding:"omitempty,gte=0"`
+	IsActive    *bool    `json:"is_active"`
 }
 
 // ---------- Administration (checklist & file guru) ----------

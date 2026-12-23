@@ -231,3 +231,18 @@ func TestReportRequiresAdmin(t *testing.T) {
 		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestRubricWriteRequiresAdmin(t *testing.T) {
+	app := newTestApp()
+
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
+	if err != nil {
+		t.Fatalf("gagal membuat token: %v", err)
+	}
+
+	rec := doRequest(t, app, http.MethodPost, "/api/rubrics", `{}`, pair.AccessToken)
+
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
+	}
+}
