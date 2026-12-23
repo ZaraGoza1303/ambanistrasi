@@ -61,14 +61,14 @@ type CreateComponentRequest struct {
 }
 
 type UpdateComponentRequest struct {
-	Code        string  `json:"code" binding:"omitempty,max=50"`
-	Name        string  `json:"name" binding:"omitempty,max=150"`
-	Description string  `json:"description" binding:"omitempty,max=1000"`
-	Category    string  `json:"category" binding:"omitempty,oneof=administration supervision"`
-	Weight      float64 `json:"weight" binding:"omitempty,gte=0"`
-	Order       int     `json:"order" binding:"omitempty,gte=0"`
-	IsRequired  *bool   `json:"is_required"`
-	IsActive    *bool   `json:"is_active"`
+	Code        string   `json:"code" binding:"omitempty,max=50"`
+	Name        string   `json:"name" binding:"omitempty,max=150"`
+	Description string   `json:"description" binding:"omitempty,max=1000"`
+	Category    string   `json:"category" binding:"omitempty,oneof=administration supervision"`
+	Weight      *float64 `json:"weight" binding:"omitempty,gte=0"`
+	Order       *int     `json:"order" binding:"omitempty,gte=0"`
+	IsRequired  *bool    `json:"is_required"`
+	IsActive    *bool    `json:"is_active"`
 }
 
 type ReorderComponentRequest struct {

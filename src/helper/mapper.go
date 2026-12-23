@@ -44,6 +44,22 @@ func ToClassroomResponse(classroom *models.Classroom) *dto.ClassroomResponse {
 	}
 }
 
+func ToComponentResponse(component *models.Component) *dto.ComponentResponse {
+	return &dto.ComponentResponse{
+		ID:          component.ID,
+		Code:        component.Code,
+		Name:        component.Name,
+		Description: component.Description,
+		Category:    string(component.Category),
+		Weight:      component.Weight,
+		Order:       component.Order,
+		IsRequired:  component.IsRequired,
+		IsActive:    component.IsActive,
+		CreatedAt:   component.CreatedAt,
+		UpdatedAt:   component.UpdatedAt,
+	}
+}
+
 func ToRubricResponse(rubric *models.Rubric) *dto.RubricResponse {
 	return &dto.RubricResponse{
 		ID:          rubric.ID,
