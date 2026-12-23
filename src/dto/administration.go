@@ -42,6 +42,7 @@ type ComponentResponse struct {
 	Name        string    `json:"name"`
 	Description string    `json:"description"`
 	Category    string    `json:"category"`
+	Scope       string    `json:"scope"`
 	Weight      float64   `json:"weight"`
 	Order       int       `json:"order"`
 	IsRequired  bool      `json:"is_required"`
@@ -55,6 +56,7 @@ type CreateComponentRequest struct {
 	Name        string  `json:"name" binding:"required,max=150"`
 	Description string  `json:"description" binding:"omitempty,max=1000"`
 	Category    string  `json:"category" binding:"required,oneof=administration supervision"`
+	Scope       string  `json:"scope" binding:"omitempty,oneof=per_guru per_mapel per_kelas"`
 	Weight      float64 `json:"weight" binding:"omitempty,gte=0"`
 	Order       int     `json:"order" binding:"omitempty,gte=0"`
 	IsRequired  *bool   `json:"is_required"`
@@ -112,21 +114,24 @@ type UpdateRubricRequest struct {
 // ---------- Administration (checklist & file guru) ----------
 
 type AdministrationResponse struct {
-	ID           uuid.UUID  `json:"id"`
-	AssignmentID uuid.UUID  `json:"assignment_id"`
-	ComponentID  uuid.UUID  `json:"component_id"`
-	Status       string     `json:"status"`
-	FileURL      string     `json:"file_url"`
-	FileName     string     `json:"file_name"`
-	FileSize     int64      `json:"file_size"`
-	Version      int        `json:"version"`
-	Note         string     `json:"note"`
-	SubmittedAt  *time.Time `json:"submitted_at"`
-	ReviewedBy   *uuid.UUID `json:"reviewed_by"`
-	ReviewedAt   *time.Time `json:"reviewed_at"`
-	ReviewNote   string     `json:"review_note"`
-	CreatedAt    time.Time  `json:"created_at"`
-	UpdatedAt    time.Time  `json:"updated_at"`
+	ID             uuid.UUID  `json:"id"`
+	AssignmentID   *uuid.UUID `json:"assignment_id"`
+	AcademicYearID uuid.UUID  `json:"academic_year_id"`
+	TeacherID      uuid.UUID  `json:"teacher_id"`
+	SubjectID      *uuid.UUID `json:"subject_id"`
+	ComponentID    uuid.UUID  `json:"component_id"`
+	Status         string     `json:"status"`
+	FileURL        string     `json:"file_url"`
+	FileName       string     `json:"file_name"`
+	FileSize       int64      `json:"file_size"`
+	Version        int        `json:"version"`
+	Note           string     `json:"note"`
+	SubmittedAt    *time.Time `json:"submitted_at"`
+	ReviewedBy     *uuid.UUID `json:"reviewed_by"`
+	ReviewedAt     *time.Time `json:"reviewed_at"`
+	ReviewNote     string     `json:"review_note"`
+	CreatedAt      time.Time  `json:"created_at"`
+	UpdatedAt      time.Time  `json:"updated_at"`
 }
 
 type SubmitAdministrationRequest struct {

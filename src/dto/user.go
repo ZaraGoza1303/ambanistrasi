@@ -25,7 +25,7 @@ type CreateUserRequest struct {
 	Name     string `json:"name" binding:"required,min=2,max=150"`
 	Email    string `json:"email" binding:"required,email"`
 	Password string `json:"password" binding:"required,min=8,max=72"`
-	Role     string `json:"role" binding:"required,oneof=admin kepala_sekolah guru supervisor"`
+	Role     string `json:"role" binding:"required,oneof=admin guru supervisor"`
 	NIP      string `json:"nip" binding:"omitempty,max=50"`
 	Phone    string `json:"phone" binding:"omitempty,max=30"`
 }
@@ -33,7 +33,7 @@ type CreateUserRequest struct {
 type UpdateUserRequest struct {
 	Name     string `json:"name" binding:"omitempty,min=2,max=150"`
 	Email    string `json:"email" binding:"omitempty,email"`
-	Role     string `json:"role" binding:"omitempty,oneof=admin kepala_sekolah guru supervisor"`
+	Role     string `json:"role" binding:"omitempty,oneof=admin guru supervisor"`
 	NIP      string `json:"nip" binding:"omitempty,max=50"`
 	Phone    string `json:"phone" binding:"omitempty,max=30"`
 	IsActive *bool  `json:"is_active"`

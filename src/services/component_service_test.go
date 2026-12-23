@@ -19,6 +19,17 @@ func (f *fakeComponentRepository) FindAll(ctx context.Context, query dto.Paginat
 	return f.components, int64(len(f.components)), nil
 }
 
+func (f *fakeComponentRepository) FindActive(ctx context.Context) ([]models.Component, error) {
+	active := make([]models.Component, 0, len(f.components))
+	for _, component := range f.components {
+		if component.IsActive {
+			active = append(active, component)
+		}
+	}
+
+	return active, nil
+}
+
 func (f *fakeComponentRepository) FindByID(ctx context.Context, id uuid.UUID) (*models.Component, error) {
 	for i := range f.components {
 		if f.components[i].ID == id {

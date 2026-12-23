@@ -56,7 +56,15 @@ func InitPostgres(cfg config.DB) (*gorm.DB, error) {
 	return db, nil
 }
 
-// Migrate menjalankan AutoMigrate.
+// Migrate menyiapkan data lama, menjalankan AutoMigrate, lalu index yang tidak bisa ditulis lewat tag GORM.
 func Migrate(db *gorm.DB) error {
-	return db.AutoMigrate(models.All()...)
+	if err := prepareAdministrationsTable(db); err != nil {
+		return err
+	}
+
+	if err := db.AutoMigrate(models.All()...); err != nil {
+		return err
+	}
+
+	return migrateAdministrationScopeIndexes(db)
 }

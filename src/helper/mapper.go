@@ -44,6 +44,19 @@ func ToClassroomResponse(classroom *models.Classroom) *dto.ClassroomResponse {
 	}
 }
 
+func ToAssignmentResponse(assignment *models.TeachingAssignment) *dto.AssignmentResponse {
+	return &dto.AssignmentResponse{
+		ID:             assignment.ID,
+		AcademicYearID: assignment.AcademicYearID,
+		TeacherID:      assignment.TeacherID,
+		SubjectID:      assignment.SubjectID,
+		ClassroomID:    assignment.ClassroomID,
+		Status:         string(assignment.Status),
+		CreatedAt:      assignment.CreatedAt,
+		UpdatedAt:      assignment.UpdatedAt,
+	}
+}
+
 func ToComponentResponse(component *models.Component) *dto.ComponentResponse {
 	return &dto.ComponentResponse{
 		ID:          component.ID,
@@ -51,12 +64,36 @@ func ToComponentResponse(component *models.Component) *dto.ComponentResponse {
 		Name:        component.Name,
 		Description: component.Description,
 		Category:    string(component.Category),
+		Scope:       string(component.Scope),
 		Weight:      component.Weight,
 		Order:       component.Order,
 		IsRequired:  component.IsRequired,
 		IsActive:    component.IsActive,
 		CreatedAt:   component.CreatedAt,
 		UpdatedAt:   component.UpdatedAt,
+	}
+}
+
+func ToAdministrationResponse(administration *models.Administration) *dto.AdministrationResponse {
+	return &dto.AdministrationResponse{
+		ID:             administration.ID,
+		AssignmentID:   administration.AssignmentID,
+		AcademicYearID: administration.AcademicYearID,
+		TeacherID:      administration.TeacherID,
+		SubjectID:      administration.SubjectID,
+		ComponentID:    administration.ComponentID,
+		Status:         string(administration.Status),
+		FileURL:        administration.FileURL,
+		FileName:       administration.FileName,
+		FileSize:       administration.FileSize,
+		Version:        administration.Version,
+		Note:           administration.Note,
+		SubmittedAt:    administration.SubmittedAt,
+		ReviewedBy:     administration.ReviewedBy,
+		ReviewedAt:     administration.ReviewedAt,
+		ReviewNote:     administration.ReviewNote,
+		CreatedAt:      administration.CreatedAt,
+		UpdatedAt:      administration.UpdatedAt,
 	}
 }
 

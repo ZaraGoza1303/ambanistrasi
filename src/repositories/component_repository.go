@@ -14,6 +14,7 @@ import (
 
 type ComponentRepository interface {
 	FindAll(ctx context.Context, query dto.PaginationQuery) ([]models.Component, int64, error)
+	FindActive(ctx context.Context) ([]models.Component, error)
 	FindByID(ctx context.Context, id uuid.UUID) (*models.Component, error)
 	Create(ctx context.Context, component *models.Component) error
 	Update(ctx context.Context, component *models.Component) error
@@ -80,6 +81,18 @@ func (r *componentRepository) FindAll(ctx context.Context, query dto.PaginationQ
 	}
 
 	return components, total, nil
+}
+
+func (r *componentRepository) FindActive(ctx context.Context) ([]models.Component, error) {
+	var components []models.Component
+	if err := r.db.WithContext(ctx).
+		Where("is_active = ?", true).
+		Order(`"order" ASC, code ASC`).
+		Find(&components).Error; err != nil {
+		return nil, err
+	}
+
+	return components, nil
 }
 
 func (r *componentRepository) FindByID(ctx context.Context, id uuid.UUID) (*models.Component, error) {

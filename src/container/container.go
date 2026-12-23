@@ -93,7 +93,14 @@ func New(cfg *config.Config, db *gorm.DB, rdb *redis.Client) *Container {
 	subjectService := services.NewSubjectService(subjectRepo)
 	classLevelService := services.NewClassLevelService(classLevelRepo)
 	classroomService := services.NewClassroomService(classroomRepo, classLevelRepo, userRepo)
-	assignmentService := services.NewAssignmentService(assignmentRepo)
+	assignmentService := services.NewAssignmentService(
+		assignmentRepo,
+		userRepo,
+		subjectRepo,
+		classroomRepo,
+		academicYearRepo,
+		componentRepo,
+	)
 	componentService := services.NewComponentService(componentRepo)
 	rubricService := services.NewRubricService(rubricRepo)
 	administrationService := services.NewAdministrationService(administrationRepo)

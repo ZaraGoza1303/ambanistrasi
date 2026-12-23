@@ -85,6 +85,11 @@ func (s *componentService) Create(ctx context.Context, req dto.CreateComponentRe
 		return nil, err
 	}
 
+	scope, err := parseComponentScope(req.Scope)
+	if err != nil {
+		return nil, err
+	}
+
 	if req.Weight < 0 || req.Weight > 100 {
 		return nil, helper.BadRequest("Bobot komponen harus antara 0 dan 100")
 	}
@@ -94,6 +99,7 @@ func (s *componentService) Create(ctx context.Context, req dto.CreateComponentRe
 		Name:        name,
 		Description: strings.TrimSpace(req.Description),
 		Category:    category,
+		Scope:       scope,
 		Weight:      req.Weight,
 		Order:       req.Order,
 		IsRequired:  true,
@@ -216,5 +222,17 @@ func parseComponentCategory(raw string) (models.ComponentCategory, error) {
 		return category, nil
 	default:
 		return "", helper.BadRequest("Kategori komponen harus administration atau supervision")
+	}
+}
+
+func parseComponentScope(raw string) (models.ComponentScope, error) {
+	scope := models.ComponentScope(strings.ToLower(strings.TrimSpace(raw)))
+	switch scope {
+	case models.ComponentScopePerGuru, models.ComponentScopePerMapel, models.ComponentScopePerKelas:
+		return scope, nil
+	case "":
+		return models.ComponentScopePerKelas, nil
+	default:
+		return "", helper.BadRequest("Scope komponen harus per_guru, per_mapel, atau per_kelas")
 	}
 }

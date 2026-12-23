@@ -52,6 +52,10 @@ func main() {
 		if err := database.Migrate(db); err != nil {
 			log.Fatalf("gagal menjalankan migrasi: %v", err)
 		}
+
+		if err := database.SeedComponents(db); err != nil {
+			log.Fatalf("gagal mengisi komponen awal: %v", err)
+		}
 	}
 
 	if cfg.App.IsProduction() {
