@@ -19,14 +19,12 @@ import (
 	"ambanistrasi/src/routes"
 
 	"github.com/gin-gonic/gin"
-	swaggerFiles "github.com/swaggo/files"
-	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 // @title           Ambanistrasi API
 // @version         1.0
 // @description     Backend sistem administrasi pembelajaran & supervisi guru.
-// @BasePath        /api
+// @BasePath        /
 // @securityDefinitions.apikey BearerAuth
 // @in              header
 // @name            Authorization
@@ -82,9 +80,6 @@ func main() {
 	authMiddleware := middleware.NewAuthMiddleware(c.JWT)
 
 	routes.Register(app, c, authMiddleware)
-
-	app.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
-
 	srv := &http.Server{
 		Addr:              ":" + cfg.App.Port,
 		Handler:           app,

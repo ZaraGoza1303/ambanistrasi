@@ -1,10 +1,3919 @@
-basePath: /api
+basePath: /
+definitions:
+  dto.AcademicYearResponse:
+    properties:
+      created_at:
+        type: string
+      end_date:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      semester:
+        type: string
+      start_date:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.AdministrationRecapItem:
+    properties:
+      academic_year_name:
+        type: string
+      approved:
+        type: integer
+      classroom_name:
+        type: string
+      pending:
+        type: integer
+      percentage:
+        type: number
+      revision:
+        type: integer
+      subject_name:
+        type: string
+      teacher_id:
+        type: string
+      teacher_name:
+        type: string
+      total_components:
+        type: integer
+    type: object
+  dto.AdministrationResponse:
+    properties:
+      academic_year_id:
+        type: string
+      assignment_id:
+        type: string
+      component_id:
+        type: string
+      created_at:
+        type: string
+      file_name:
+        type: string
+      file_size:
+        type: integer
+      file_url:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      review_note:
+        type: string
+      reviewed_at:
+        type: string
+      reviewed_by:
+        type: string
+      status:
+        type: string
+      subject_id:
+        type: string
+      submitted_at:
+        type: string
+      teacher_id:
+        type: string
+      updated_at:
+        type: string
+      version:
+        type: integer
+    type: object
+  dto.AssignmentResponse:
+    properties:
+      academic_year_id:
+        type: string
+      classroom_id:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      status:
+        type: string
+      subject_id:
+        type: string
+      teacher_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.ChangePasswordRequest:
+    properties:
+      new_password:
+        maxLength: 72
+        minLength: 8
+        type: string
+      old_password:
+        type: string
+    required:
+    - new_password
+    - old_password
+    type: object
+  dto.ClassLevelResponse:
+    properties:
+      created_at:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      order:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  dto.ClassroomResponse:
+    properties:
+      class_level_id:
+        type: string
+      created_at:
+        type: string
+      homeroom_teacher_id:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      level:
+        type: string
+      major:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.ComponentResponse:
+    properties:
+      category:
+        type: string
+      code:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      is_required:
+        type: boolean
+      name:
+        type: string
+      order:
+        type: integer
+      scope:
+        type: string
+      updated_at:
+        type: string
+      weight:
+        type: number
+    type: object
+  dto.CreateAcademicYearRequest:
+    properties:
+      end_date:
+        type: string
+      name:
+        maxLength: 20
+        type: string
+      semester:
+        maxLength: 20
+        type: string
+      start_date:
+        type: string
+    required:
+    - end_date
+    - name
+    - semester
+    - start_date
+    type: object
+  dto.CreateAssignmentRequest:
+    properties:
+      academic_year_id:
+        type: string
+      classroom_id:
+        type: string
+      subject_id:
+        type: string
+      teacher_id:
+        type: string
+    required:
+    - academic_year_id
+    - classroom_id
+    - subject_id
+    - teacher_id
+    type: object
+  dto.CreateClassLevelRequest:
+    properties:
+      is_active:
+        type: boolean
+      name:
+        maxLength: 20
+        type: string
+      order:
+        minimum: 0
+        type: integer
+    required:
+    - name
+    type: object
+  dto.CreateClassroomRequest:
+    properties:
+      class_level_id:
+        type: string
+      homeroom_teacher_id:
+        type: string
+      major:
+        maxLength: 50
+        type: string
+      name:
+        maxLength: 50
+        type: string
+    required:
+    - class_level_id
+    - name
+    type: object
+  dto.CreateComponentRequest:
+    properties:
+      category:
+        enum:
+        - administration
+        - supervision
+        type: string
+      code:
+        maxLength: 50
+        type: string
+      description:
+        maxLength: 1000
+        type: string
+      is_required:
+        type: boolean
+      name:
+        maxLength: 150
+        type: string
+      order:
+        minimum: 0
+        type: integer
+      scope:
+        enum:
+        - per_guru
+        - per_mapel
+        - per_kelas
+        type: string
+      weight:
+        minimum: 0
+        type: number
+    required:
+    - category
+    - code
+    - name
+    type: object
+  dto.CreateRubricRequest:
+    properties:
+      description:
+        maxLength: 1000
+        type: string
+      max_score:
+        maximum: 100
+        minimum: 0
+        type: number
+      min_score:
+        maximum: 100
+        minimum: 0
+        type: number
+      name:
+        maxLength: 100
+        type: string
+      order:
+        minimum: 0
+        type: integer
+      predicate:
+        maxLength: 20
+        type: string
+    required:
+    - max_score
+    - min_score
+    - name
+    - predicate
+    type: object
+  dto.CreateSubjectRequest:
+    properties:
+      code:
+        maxLength: 30
+        type: string
+      description:
+        maxLength: 1000
+        type: string
+      name:
+        maxLength: 150
+        type: string
+    required:
+    - code
+    - name
+    type: object
+  dto.CreateSupervisionRequest:
+    properties:
+      academic_year_id:
+        type: string
+      date:
+        type: string
+      notes:
+        maxLength: 2000
+        type: string
+      teacher_id:
+        type: string
+    required:
+    - academic_year_id
+    - date
+    - teacher_id
+    type: object
+  dto.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      name:
+        maxLength: 150
+        minLength: 2
+        type: string
+      nip:
+        maxLength: 50
+        type: string
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+      phone:
+        maxLength: 30
+        type: string
+      role:
+        enum:
+        - admin
+        - guru
+        - supervisor
+        type: string
+    required:
+    - email
+    - name
+    - password
+    - role
+    type: object
+  dto.FinalizeSupervisionRequest:
+    properties:
+      notes:
+        maxLength: 2000
+        type: string
+    type: object
+  dto.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        maxLength: 72
+        minLength: 8
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  dto.LoginResponse:
+    properties:
+      token:
+        $ref: '#/definitions/dto.TokenResponse'
+      user:
+        $ref: '#/definitions/dto.UserResponse'
+    type: object
+  dto.PaginatedResponse-dto_AssignmentResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.AssignmentResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginatedResponse-dto_ClassroomResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ClassroomResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginatedResponse-dto_ComponentResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.ComponentResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginatedResponse-dto_SubjectResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.SubjectResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginatedResponse-dto_SupervisionResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.SupervisionResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginatedResponse-dto_UserResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/dto.UserResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/dto.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  dto.PaginationMeta:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  dto.RefreshTokenRequest:
+    properties:
+      refresh_token:
+        type: string
+    required:
+    - refresh_token
+    type: object
+  dto.ReorderComponentRequest:
+    properties:
+      ids:
+        items:
+          type: string
+        minItems: 1
+        type: array
+    required:
+    - ids
+    type: object
+  dto.Response:
+    properties:
+      data: {}
+      errors: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.ReviewAdministrationRequest:
+    properties:
+      review_note:
+        maxLength: 1000
+        type: string
+      status:
+        enum:
+        - approved
+        - revision
+        type: string
+    required:
+    - status
+    type: object
+  dto.RubricResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      max_score:
+        type: number
+      min_score:
+        type: number
+      name:
+        type: string
+      order:
+        type: integer
+      predicate:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.SchoolProfileResponse:
+    properties:
+      accreditation:
+        type: string
+      address:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      headmaster_name:
+        type: string
+      headmaster_nip:
+        type: string
+      id:
+        type: string
+      logo_url:
+        type: string
+      name:
+        type: string
+      npsn:
+        type: string
+      phone:
+        type: string
+      updated_at:
+        type: string
+      website:
+        type: string
+    type: object
+  dto.SubjectResponse:
+    properties:
+      code:
+        type: string
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.SubmitAdministrationRequest:
+    properties:
+      assignment_id:
+        type: string
+      component_id:
+        type: string
+      file_name:
+        maxLength: 255
+        type: string
+      file_size:
+        minimum: 0
+        type: integer
+      file_url:
+        maxLength: 500
+        type: string
+      note:
+        maxLength: 1000
+        type: string
+    required:
+    - assignment_id
+    - component_id
+    - file_name
+    - file_url
+    type: object
+  dto.SupervisionRecapItem:
+    properties:
+      date:
+        type: string
+      final_score:
+        type: number
+      predicate:
+        type: string
+      status:
+        type: string
+      supervision_id:
+        type: string
+      supervisor_name:
+        type: string
+      teacher_id:
+        type: string
+      teacher_name:
+        type: string
+    type: object
+  dto.SupervisionResponse:
+    properties:
+      academic_year_id:
+        type: string
+      created_at:
+        type: string
+      date:
+        type: string
+      final_score:
+        type: number
+      id:
+        type: string
+      notes:
+        type: string
+      predicate:
+        type: string
+      scores:
+        items:
+          $ref: '#/definitions/dto.SupervisionScoreResponse'
+        type: array
+      snapshot: {}
+      status:
+        type: string
+      supervisor_id:
+        type: string
+      teacher_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.SupervisionScoreRequest:
+    properties:
+      component_id:
+        type: string
+      note:
+        maxLength: 1000
+        type: string
+      score:
+        maximum: 100
+        minimum: 0
+        type: number
+    required:
+    - component_id
+    - score
+    type: object
+  dto.SupervisionScoreResponse:
+    properties:
+      component_id:
+        type: string
+      id:
+        type: string
+      note:
+        type: string
+      score:
+        type: number
+    type: object
+  dto.TokenResponse:
+    properties:
+      access_expires_at:
+        type: string
+      access_token:
+        type: string
+      refresh_expires_at:
+        type: string
+      refresh_token:
+        type: string
+    type: object
+  dto.UpdateAcademicYearRequest:
+    properties:
+      end_date:
+        type: string
+      name:
+        maxLength: 20
+        type: string
+      semester:
+        maxLength: 20
+        type: string
+      start_date:
+        type: string
+    type: object
+  dto.UpdateAssignmentRequest:
+    properties:
+      academic_year_id:
+        type: string
+      classroom_id:
+        type: string
+      status:
+        enum:
+        - active
+        - inactive
+        type: string
+      subject_id:
+        type: string
+      teacher_id:
+        type: string
+    type: object
+  dto.UpdateClassLevelRequest:
+    properties:
+      is_active:
+        type: boolean
+      name:
+        maxLength: 20
+        type: string
+      order:
+        minimum: 0
+        type: integer
+    type: object
+  dto.UpdateClassroomRequest:
+    properties:
+      class_level_id:
+        type: string
+      homeroom_teacher_id:
+        type: string
+      is_active:
+        type: boolean
+      major:
+        maxLength: 50
+        type: string
+      name:
+        maxLength: 50
+        type: string
+    type: object
+  dto.UpdateComponentRequest:
+    properties:
+      category:
+        enum:
+        - administration
+        - supervision
+        type: string
+      code:
+        maxLength: 50
+        type: string
+      description:
+        maxLength: 1000
+        type: string
+      is_active:
+        type: boolean
+      is_required:
+        type: boolean
+      name:
+        maxLength: 150
+        type: string
+      order:
+        minimum: 0
+        type: integer
+      weight:
+        minimum: 0
+        type: number
+    type: object
+  dto.UpdateRubricRequest:
+    properties:
+      description:
+        maxLength: 1000
+        type: string
+      is_active:
+        type: boolean
+      max_score:
+        maximum: 100
+        minimum: 0
+        type: number
+      min_score:
+        maximum: 100
+        minimum: 0
+        type: number
+      name:
+        maxLength: 100
+        type: string
+      order:
+        minimum: 0
+        type: integer
+      predicate:
+        maxLength: 20
+        type: string
+    type: object
+  dto.UpdateSchoolProfileRequest:
+    properties:
+      accreditation:
+        maxLength: 50
+        type: string
+      address:
+        maxLength: 2000
+        type: string
+      email:
+        maxLength: 150
+        type: string
+      headmaster_name:
+        maxLength: 150
+        type: string
+      headmaster_nip:
+        maxLength: 50
+        type: string
+      name:
+        maxLength: 150
+        type: string
+      npsn:
+        maxLength: 20
+        type: string
+      phone:
+        maxLength: 30
+        type: string
+      website:
+        maxLength: 255
+        type: string
+    required:
+    - name
+    type: object
+  dto.UpdateSubjectRequest:
+    properties:
+      code:
+        maxLength: 30
+        type: string
+      description:
+        maxLength: 1000
+        type: string
+      is_active:
+        type: boolean
+      name:
+        maxLength: 150
+        type: string
+    type: object
+  dto.UpdateSupervisionRequest:
+    properties:
+      date:
+        type: string
+      notes:
+        maxLength: 2000
+        type: string
+    type: object
+  dto.UpdateUserRequest:
+    properties:
+      email:
+        type: string
+      is_active:
+        type: boolean
+      name:
+        maxLength: 150
+        minLength: 2
+        type: string
+      nip:
+        maxLength: 50
+        type: string
+      phone:
+        maxLength: 30
+        type: string
+      role:
+        enum:
+        - admin
+        - guru
+        - supervisor
+        type: string
+    type: object
+  dto.UserResponse:
+    properties:
+      avatar_url:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: string
+      is_active:
+        type: boolean
+      last_login_at:
+        type: string
+      name:
+        type: string
+      nip:
+        type: string
+      phone:
+        type: string
+      role:
+        type: string
+      updated_at:
+        type: string
+    type: object
 info:
   contact: {}
   description: Backend sistem administrasi pembelajaran & supervisi guru.
   title: Ambanistrasi API
   version: "1.0"
-paths: {}
+paths:
+  /api/academic-years:
+    get:
+      description: 'Mengambil semua tahun ajaran; yang aktif tampil paling atas. Akses:
+        semua role login.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data tahun ajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.AcademicYearResponse'
+                  type: array
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar tahun ajaran
+      tags:
+      - Academic Years
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat tahun ajaran + semester baru (contoh: 2026/2027 Ganjil),
+        nonaktif secara default. Akses: admin.'
+      parameters:
+      - description: Data tahun ajaran
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateAcademicYearRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan tahun ajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AcademicYearResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Tahun ajaran dan semester sudah ada
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah tahun ajaran
+      tags:
+      - Academic Years
+  /api/academic-years/{id}:
+    delete:
+      description: 'Menghapus tahun ajaran nonaktif. Tahun ajaran aktif tidak bisa
+        dihapus. Akses: admin.'
+      parameters:
+      - description: Tahun ajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus tahun ajaran
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tahun ajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Tahun ajaran aktif tidak dapat dihapus
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus tahun ajaran
+      tags:
+      - Academic Years
+    get:
+      description: 'Mengambil satu tahun ajaran berdasarkan ID. Akses: semua role
+        login.'
+      parameters:
+      - description: Tahun ajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data tahun ajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AcademicYearResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tahun ajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail tahun ajaran
+      tags:
+      - Academic Years
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui nama, semester, atau tanggal tahun ajaran. Akses:
+        admin.'
+      parameters:
+      - description: Tahun ajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data tahun ajaran
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateAcademicYearRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data tahun ajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AcademicYearResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tahun ajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Tahun ajaran dan semester sudah ada
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah tahun ajaran
+      tags:
+      - Academic Years
+  /api/academic-years/{id}/activate:
+    patch:
+      description: 'Mengaktifkan satu tahun ajaran + semester; tahun ajaran lain otomatis
+        dinonaktifkan. Akses: admin.'
+      parameters:
+      - description: Tahun ajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengaktifkan tahun ajaran
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tahun ajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Aktifkan semester berjalan
+      tags:
+      - Academic Years
+  /api/administrations:
+    post:
+      consumes:
+      - application/json
+      description: 'Mengisi file administrasi. Guru hanya boleh submit untuk penugasan
+        miliknya sendiri; upload ulang saat status draft/revision menaikkan version.
+        Akses: guru, admin.'
+      parameters:
+      - description: Data file administrasi
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SubmitAdministrationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengirim administrasi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AdministrationResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Role tidak diizinkan atau bukan penugasan sendiri
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Slot administrasi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Unggah/submit administrasi
+      tags:
+      - Administrations
+  /api/administrations/{id}:
+    delete:
+      description: 'Menghapus slot administrasi. Akses: admin.'
+      parameters:
+      - description: Administrasi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus administrasi
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Administrasi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus administrasi
+      tags:
+      - Administrations
+    get:
+      description: 'Mengambil satu slot administrasi berdasarkan ID. Akses: guru,
+        supervisor, admin. Guru hanya boleh melihat miliknya sendiri.'
+      parameters:
+      - description: Administrasi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data administrasi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AdministrationResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Role tidak diizinkan atau bukan data sendiri
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Administrasi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail administrasi
+      tags:
+      - Administrations
+  /api/administrations/{id}/review:
+    patch:
+      consumes:
+      - application/json
+      description: 'Menyetujui atau meminta revisi administrasi yang sudah disubmit.
+        Akses: supervisor, admin.'
+      parameters:
+      - description: Administrasi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Hasil review
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ReviewAdministrationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil meninjau administrasi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AdministrationResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan supervisor/admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Administrasi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Review administrasi
+      tags:
+      - Administrations
+  /api/administrations/assignment/{assignmentId}:
+    get:
+      description: 'Mengambil daftar slot administrasi untuk satu penugasan. Akses:
+        guru, supervisor, admin. Guru hanya boleh melihat miliknya sendiri.'
+      parameters:
+      - description: Penugasan ID
+        in: path
+        name: assignmentId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil checklist administrasi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.AdministrationResponse'
+                  type: array
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Role tidak diizinkan atau bukan penugasan sendiri
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Checklist administrasi per penugasan
+      tags:
+      - Administrations
+  /api/assignments:
+    get:
+      description: 'Mengambil daftar penugasan (tahun ajaran + guru + mapel + kelas).
+        Akses: semua role login.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Cari nama guru, mata pelajaran, atau kelas
+        in: query
+        name: search
+        type: string
+      - default: created_at
+        description: 'Urutkan: status, created_at, updated_at'
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data penugasan
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_AssignmentResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar penugasan guru
+      tags:
+      - Assignments
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat penugasan guru. Otomatis membuat slot checklist administrasi
+        kosong sesuai scope komponen aktif: per_guru/per_mapel tidak duplikat, per_kelas
+        per penugasan. Akses: admin.'
+      parameters:
+      - description: Data penugasan
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan penugasan
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AssignmentResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tahun ajaran, guru, mapel, atau kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Penugasan sudah ada
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah penugasan
+      tags:
+      - Assignments
+  /api/assignments/{id}:
+    delete:
+      description: 'Menghapus penugasan beserta slot checklist administrasinya. Akses:
+        admin.'
+      parameters:
+      - description: Penugasan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus penugasan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Penugasan tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus penugasan
+      tags:
+      - Assignments
+    get:
+      description: 'Mengambil satu penugasan berdasarkan ID. Akses: semua role login.'
+      parameters:
+      - description: Penugasan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data penugasan
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AssignmentResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Penugasan tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail penugasan
+      tags:
+      - Assignments
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui penugasan secara parsial, termasuk status active/inactive.
+        Akses: admin.'
+      parameters:
+      - description: Penugasan ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data penugasan
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateAssignmentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data penugasan
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.AssignmentResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Penugasan, tahun ajaran, guru, mapel, atau kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Penugasan sudah ada
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah penugasan
+      tags:
+      - Assignments
+  /api/assignments/teacher/{teacherId}:
+    get:
+      description: 'Mengambil semua penugasan milik satu guru. Akses: semua role login.'
+      parameters:
+      - description: Guru ID
+        in: path
+        name: teacherId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data penugasan guru
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.AssignmentResponse'
+                  type: array
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Penugasan per guru
+      tags:
+      - Assignments
+  /api/auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Autentikasi dengan email dan password. Mengembalikan data user,
+        access token, dan refresh token.
+      parameters:
+      - description: Kredensial login
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login berhasil
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.LoginResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Email atau password salah
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Login
+      tags:
+      - Auth
+  /api/auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Mencabut refresh token sehingga tidak bisa dipakai lagi.
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logout berhasil
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Refresh token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Logout
+      tags:
+      - Auth
+  /api/auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Menukar refresh token yang valid dengan pasangan access token dan
+        refresh token baru.
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Token berhasil diperbarui
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.TokenResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Refresh token tidak valid atau kedaluwarsa
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Perbarui access token
+      tags:
+      - Auth
+  /api/class-levels:
+    get:
+      description: 'Mengambil semua tingkatan kelas. Akses: semua role login.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data tingkatan kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ClassLevelResponse'
+                  type: array
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar tingkatan kelas
+      tags:
+      - Class Levels
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat tingkatan kelas baru. Akses: admin.'
+      parameters:
+      - description: Data tingkatan kelas
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateClassLevelRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan tingkatan kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassLevelResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Nama tingkatan kelas sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah tingkatan kelas
+      tags:
+      - Class Levels
+  /api/class-levels/{id}:
+    delete:
+      description: 'Menghapus tingkatan kelas yang tidak dipakai kelas. Akses: admin.'
+      parameters:
+      - description: Tingkatan kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus tingkatan kelas
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tingkatan kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Tingkatan kelas masih digunakan oleh kelas
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus tingkatan kelas
+      tags:
+      - Class Levels
+    get:
+      description: 'Mengambil satu tingkatan kelas berdasarkan ID. Akses: semua role
+        login.'
+      parameters:
+      - description: Tingkatan kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data tingkatan kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassLevelResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tingkatan kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail tingkatan kelas
+      tags:
+      - Class Levels
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui tingkatan kelas secara parsial. Akses: admin.'
+      parameters:
+      - description: Tingkatan kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data tingkatan kelas
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateClassLevelRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data tingkatan kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassLevelResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Tingkatan kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Nama tingkatan kelas sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah tingkatan kelas
+      tags:
+      - Class Levels
+  /api/classrooms:
+    get:
+      description: 'Mengambil daftar kelas dengan pagination, pencarian, dan pengurutan.
+        Akses: semua role login.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Cari nama kelas
+        in: query
+        name: search
+        type: string
+      - default: created_at
+        description: 'Urutkan: name, is_active, class_level, created_at'
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data kelas
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_ClassroomResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar kelas
+      tags:
+      - Classrooms
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat kelas baru pada tingkatan kelas tertentu. Akses: admin.'
+      parameters:
+      - description: Data kelas
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateClassroomRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassroomResponse'
+              type: object
+        "400":
+          description: Validasi request gagal atau tingkatan kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah kelas
+      tags:
+      - Classrooms
+  /api/classrooms/{id}:
+    delete:
+      description: 'Menghapus kelas. Akses: admin.'
+      parameters:
+      - description: Kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus kelas
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus kelas
+      tags:
+      - Classrooms
+    get:
+      description: 'Mengambil satu kelas berdasarkan ID. Akses: semua role login.'
+      parameters:
+      - description: Kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassroomResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail kelas
+      tags:
+      - Classrooms
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui kelas secara parsial, termasuk status aktif. Akses:
+        admin.'
+      parameters:
+      - description: Kelas ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data kelas
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateClassroomRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data kelas
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ClassroomResponse'
+              type: object
+        "400":
+          description: Validasi request gagal atau tingkatan kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Kelas tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah kelas
+      tags:
+      - Classrooms
+  /api/components:
+    get:
+      description: 'Mengambil daftar komponen administrasi/supervisi dengan pagination,
+        pencarian, dan pengurutan. Akses: semua role login.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Cari kode, nama, atau deskripsi
+        in: query
+        name: search
+        type: string
+      - description: 'Urutkan: code, name, category, weight, order, is_active, created_at,
+          updated_at'
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data komponen
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_ComponentResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar komponen
+      tags:
+      - Components
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat komponen baru. Scope (per_guru/per_mapel/per_kelas) menentukan
+        pengulangan slot administrasi dan tidak bisa diubah setelah dibuat. Akses:
+        admin.'
+      parameters:
+      - description: Data komponen
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan komponen
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ComponentResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Kode komponen sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah komponen
+      tags:
+      - Components
+  /api/components/{id}:
+    delete:
+      description: 'Menghapus komponen. Akses: admin.'
+      parameters:
+      - description: Komponen ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus komponen
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Komponen tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus komponen
+      tags:
+      - Components
+    get:
+      description: 'Mengambil satu komponen berdasarkan ID. Akses: semua role login.'
+      parameters:
+      - description: Komponen ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data komponen
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ComponentResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Komponen tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail komponen
+      tags:
+      - Components
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui nama, kategori, bobot, urutan, dan status aktif komponen.
+        Akses: admin.'
+      parameters:
+      - description: Komponen ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data komponen
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data komponen
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ComponentResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Komponen tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Kode komponen sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah komponen
+      tags:
+      - Components
+  /api/components/reorder:
+    patch:
+      consumes:
+      - application/json
+      description: 'Menyusun ulang komponen sesuai urutan ID pada array; order ditulis
+        0..n-1 dalam satu transaksi. Akses: admin.'
+      parameters:
+      - description: Daftar ID komponen sesuai urutan baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ReorderComponentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah urutan komponen
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Validasi request gagal atau ID duplikat
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Komponen tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Atur urutan komponen
+      tags:
+      - Components
+  /api/profile:
+    get:
+      description: 'Mengambil profil user yang sedang login. Akses: semua role.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data profil
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: User tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Profil sendiri
+      tags:
+      - Profile
+    patch:
+      consumes:
+      - multipart/form-data
+      description: 'Mengubah nama, email, telepon, dan avatar milik sendiri. Akses:
+        semua role.'
+      parameters:
+      - description: Nama
+        in: formData
+        name: name
+        type: string
+      - description: Email
+        in: formData
+        name: email
+        type: string
+      - description: Telepon
+        in: formData
+        name: phone
+        type: string
+      - description: Avatar (JPG/PNG/WEBP, maks 2 MB)
+        in: formData
+        name: avatar
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil memperbarui data profil
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Email sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah profil sendiri
+      tags:
+      - Profile
+  /api/profile/avatar:
+    delete:
+      description: 'Menghapus avatar milik sendiri, bukan akun. Akses: semua role.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus avatar
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: User tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus avatar sendiri
+      tags:
+      - Profile
+  /api/profile/password:
+    patch:
+      consumes:
+      - application/json
+      description: 'Mengubah password dengan verifikasi password lama. Akses: semua
+        role.'
+      parameters:
+      - description: Password lama dan baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChangePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah password
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Password lama tidak sesuai atau validasi gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah password sendiri
+      tags:
+      - Profile
+  /api/reports/administrations:
+    get:
+      description: 'Mengambil rekap kelengkapan administrasi guru. Akses: admin.'
+      parameters:
+      - description: Filter tahun ajaran
+        in: query
+        name: academic_year_id
+        type: string
+      - description: Filter kelas
+        in: query
+        name: classroom_id
+        type: string
+      - description: Filter guru
+        in: query
+        name: teacher_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil rekap administrasi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.AdministrationRecapItem'
+                  type: array
+              type: object
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Rekap administrasi
+      tags:
+      - Reports
+  /api/reports/administrations/excel:
+    get:
+      description: 'Mengunduh rekap administrasi dalam format Excel (.xlsx). Akses:
+        admin.'
+      parameters:
+      - description: Filter tahun ajaran
+        in: query
+        name: academic_year_id
+        type: string
+      - description: Filter kelas
+        in: query
+        name: classroom_id
+        type: string
+      - description: Filter guru
+        in: query
+        name: teacher_id
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File Excel
+          schema:
+            type: file
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Export rekap administrasi (Excel)
+      tags:
+      - Reports
+  /api/reports/supervisions:
+    get:
+      description: 'Mengambil rekap hasil supervisi guru. Akses: admin.'
+      parameters:
+      - description: Filter tahun ajaran
+        in: query
+        name: academic_year_id
+        type: string
+      - description: Filter kelas
+        in: query
+        name: classroom_id
+        type: string
+      - description: Filter guru
+        in: query
+        name: teacher_id
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil rekap supervisi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.SupervisionRecapItem'
+                  type: array
+              type: object
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Rekap supervisi
+      tags:
+      - Reports
+  /api/reports/supervisions/excel:
+    get:
+      description: 'Mengunduh rekap supervisi dalam format Excel (.xlsx). Akses: admin.'
+      parameters:
+      - description: Filter tahun ajaran
+        in: query
+        name: academic_year_id
+        type: string
+      - description: Filter kelas
+        in: query
+        name: classroom_id
+        type: string
+      - description: Filter guru
+        in: query
+        name: teacher_id
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File Excel
+          schema:
+            type: file
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Export rekap supervisi (Excel)
+      tags:
+      - Reports
+  /api/reports/supervisions/pdf:
+    get:
+      description: 'Mengunduh instrumen supervisi dalam format PDF. Akses: admin.'
+      parameters:
+      - description: Filter tahun ajaran
+        in: query
+        name: academic_year_id
+        type: string
+      - description: Filter kelas
+        in: query
+        name: classroom_id
+        type: string
+      - description: Filter guru
+        in: query
+        name: teacher_id
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: File PDF
+          schema:
+            type: file
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Export instrumen supervisi (PDF)
+      tags:
+      - Reports
+  /api/rubrics:
+    get:
+      description: 'Mengambil semua rentang skor dan nama predikat (mis. Kurang, Cukup,
+        Baik, Sangat Baik). Akses: semua role login.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data rubrik
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.RubricResponse'
+                  type: array
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar rubrik
+      tags:
+      - Rubrics
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat rentang predikat baru. Rentang skor tidak boleh tumpang
+        tindih dengan rubrik aktif lain. Akses: admin.'
+      parameters:
+      - description: Data rubrik
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateRubricRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan rubrik
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RubricResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Rentang skor tumpang tindih
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah rubrik
+      tags:
+      - Rubrics
+  /api/rubrics/{id}:
+    delete:
+      description: 'Menghapus rubrik. Akses: admin.'
+      parameters:
+      - description: Rubrik ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus rubrik
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Rubrik tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus rubrik
+      tags:
+      - Rubrics
+    get:
+      description: 'Mengambil satu rubrik berdasarkan ID. Akses: semua role login.'
+      parameters:
+      - description: Rubrik ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data rubrik
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RubricResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Rubrik tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail rubrik
+      tags:
+      - Rubrics
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui nama, rentang skor, predikat, urutan, dan status aktif
+        rubrik. Akses: admin.'
+      parameters:
+      - description: Rubrik ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data rubrik
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateRubricRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data rubrik
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RubricResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Rubrik tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Rentang skor tumpang tindih
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah rubrik
+      tags:
+      - Rubrics
+  /api/school:
+    get:
+      description: Mengambil profil sekolah. Endpoint ini publik, tidak memerlukan
+        token.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil profil sekolah
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SchoolProfileResponse'
+              type: object
+        "404":
+          description: Profil sekolah belum diatur
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Ambil profil sekolah
+      tags:
+      - School Profile
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui data profil sekolah. Akses: admin.'
+      parameters:
+      - description: Data profil sekolah
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSchoolProfileRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Profil sekolah berhasil diperbarui
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SchoolProfileResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah profil sekolah
+      tags:
+      - School Profile
+  /api/school/logo:
+    delete:
+      description: 'Menghapus logo sekolah. Akses: admin.'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logo sekolah berhasil dihapus
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SchoolProfileResponse'
+              type: object
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Profil sekolah belum diatur
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus logo sekolah
+      tags:
+      - School Profile
+    post:
+      consumes:
+      - multipart/form-data
+      description: 'Mengganti logo sekolah. File JPG/PNG/WEBP maksimal 2 MB. Akses:
+        admin.'
+      parameters:
+      - description: File logo
+        in: formData
+        name: logo
+        required: true
+        type: file
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logo sekolah berhasil diperbarui
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SchoolProfileResponse'
+              type: object
+        "400":
+          description: File tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Profil sekolah belum diatur
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Unggah logo sekolah
+      tags:
+      - School Profile
+  /api/subjects:
+    get:
+      description: 'Mengambil daftar mata pelajaran dengan pagination, pencarian,
+        dan pengurutan. Akses: semua role login.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Cari kode, nama, atau deskripsi
+        in: query
+        name: search
+        type: string
+      - description: 'Urutkan: code, name, is_active, created_at, updated_at'
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data mata pelajaran
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_SubjectResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar mata pelajaran
+      tags:
+      - Subjects
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat mata pelajaran baru. Akses: admin.'
+      parameters:
+      - description: Data mata pelajaran
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSubjectRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan mata pelajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SubjectResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Kode mata pelajaran sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah mata pelajaran
+      tags:
+      - Subjects
+  /api/subjects/{id}:
+    delete:
+      description: 'Menghapus mata pelajaran. Akses: admin.'
+      parameters:
+      - description: Mata pelajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus mata pelajaran
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Mata pelajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus mata pelajaran
+      tags:
+      - Subjects
+    get:
+      description: 'Mengambil satu mata pelajaran berdasarkan ID. Akses: semua role
+        login.'
+      parameters:
+      - description: Mata pelajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data mata pelajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SubjectResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Mata pelajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail mata pelajaran
+      tags:
+      - Subjects
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui data mata pelajaran secara parsial. Akses: admin.'
+      parameters:
+      - description: Mata pelajaran ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data mata pelajaran
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSubjectRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data mata pelajaran
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SubjectResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Mata pelajaran tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Kode mata pelajaran sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah mata pelajaran
+      tags:
+      - Subjects
+  /api/supervisions:
+    get:
+      description: 'Mengambil daftar supervisi dengan pagination. Akses: guru, supervisor,
+        admin. Guru hanya boleh melihat supervisi miliknya sendiri.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Pencarian
+        in: query
+        name: search
+        type: string
+      - description: Kolom pengurutan
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data supervisi
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_SupervisionResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Role tidak diizinkan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar supervisi
+      tags:
+      - Supervisions
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat jadwal supervisi untuk seorang guru. Supervisor diambil
+        dari token yang login. Akses: supervisor, admin.'
+      parameters:
+      - description: Data supervisi
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSupervisionRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan supervisi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SupervisionResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan supervisor/admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah supervisi
+      tags:
+      - Supervisions
+  /api/supervisions/{id}:
+    delete:
+      description: 'Menghapus supervisi. Akses: admin.'
+      parameters:
+      - description: Supervisi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus supervisi
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Supervisi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus supervisi
+      tags:
+      - Supervisions
+    get:
+      description: 'Mengambil satu supervisi beserta skor komponennya. Akses: guru,
+        supervisor, admin. Guru hanya boleh melihat miliknya sendiri.'
+      parameters:
+      - description: Supervisi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data supervisi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SupervisionResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Role tidak diizinkan atau bukan data sendiri
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Supervisi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail supervisi
+      tags:
+      - Supervisions
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui tanggal atau catatan supervisi yang belum difinalisasi.
+        Akses: supervisor, admin.'
+      parameters:
+      - description: Supervisi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data supervisi
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSupervisionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data supervisi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SupervisionResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan supervisor/admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Supervisi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah supervisi
+      tags:
+      - Supervisions
+  /api/supervisions/{id}/finalize:
+    patch:
+      consumes:
+      - application/json
+      description: 'Menghitung skor akhir (SUM score / SUM weight komponen yang dinilai
+        * 100), mencocokkan predikat rubrik, mengunci data, dan menyimpan snapshot.
+        Akses: admin saja.'
+      parameters:
+      - description: Supervisi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Catatan finalisasi
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.FinalizeSupervisionRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil memfinalisasi supervisi
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.SupervisionResponse'
+              type: object
+        "400":
+          description: Validasi gagal atau total bobot 0
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Supervisi tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Supervisi sudah difinalisasi
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Finalisasi supervisi
+      tags:
+      - Supervisions
+  /api/supervisions/{id}/scores:
+    put:
+      consumes:
+      - application/json
+      description: 'Menyimpan atau memperbarui skor satu komponen pada supervisi.
+        Akses: supervisor, admin.'
+      parameters:
+      - description: Supervisi ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Skor komponen
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.SupervisionScoreRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menyimpan skor supervisi
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan supervisor/admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: Supervisi atau komponen tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Simpan skor komponen supervisi
+      tags:
+      - Supervisions
+  /api/users:
+    get:
+      description: 'Mengambil daftar user dengan pagination, pencarian, dan pengurutan.
+        Akses: admin.'
+      parameters:
+      - default: 1
+        description: Halaman
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Jumlah per halaman (maks 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Cari nama, email, NIP, atau telepon
+        in: query
+        name: search
+        type: string
+      - description: 'Urutkan: name, email, role, nip, phone, last_login_at, created_at,
+          updated_at'
+        in: query
+        name: sort_by
+        type: string
+      - default: desc
+        description: Arah urutan
+        enum:
+        - asc
+        - desc
+        in: query
+        name: order
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data user
+          schema:
+            $ref: '#/definitions/dto.PaginatedResponse-dto_UserResponse'
+        "400":
+          description: Query tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Daftar user
+      tags:
+      - Users
+    post:
+      consumes:
+      - application/json
+      description: 'Membuat user baru. Akses: admin.'
+      parameters:
+      - description: Data user baru
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Berhasil menambahkan user
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Email sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Tambah user
+      tags:
+      - Users
+  /api/users/{id}:
+    delete:
+      description: 'Menghapus user. Akses: admin.'
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil menghapus user
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: User tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Hapus user
+      tags:
+      - Users
+    get:
+      description: 'Mengambil satu user berdasarkan ID. Akses: admin.'
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengambil data user
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Format ID tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: User tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Detail user
+      tags:
+      - Users
+    put:
+      consumes:
+      - application/json
+      description: 'Memperbarui data user secara parsial, termasuk role dan status
+        aktif. Akses: admin.'
+      parameters:
+      - description: User ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Data user
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Berhasil mengubah data user
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserResponse'
+              type: object
+        "400":
+          description: Validasi request gagal
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: Token tidak valid
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "403":
+          description: Bukan admin
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: User tidak ditemukan
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "409":
+          description: Email sudah digunakan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - BearerAuth: []
+      summary: Ubah user
+      tags:
+      - Users
+  /health:
+    get:
+      description: Mengecek apakah server berjalan. Endpoint ini di luar prefix /api.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Server berjalan
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: Health check
+      tags:
+      - Health
 securityDefinitions:
   BearerAuth:
     in: header

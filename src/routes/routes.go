@@ -5,12 +5,15 @@ import (
 	"ambanistrasi/src/middleware"
 
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 )
 
 func Register(router *gin.Engine, c *container.Container, auth *middleware.AuthMiddleware) {
 	router.GET("/health", c.HealthController.Check)
 
 	api := router.Group("/api")
+	api.GET("/docs/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 	RegisterAuth(api, c.AuthController)
 
 	protected := api.Group("")
