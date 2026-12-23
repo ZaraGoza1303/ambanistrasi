@@ -12,7 +12,7 @@ func RegisterSchoolProfile(public *gin.RouterGroup, protected *gin.RouterGroup, 
 	public.GET("/school", ctl.Get)
 
 	admin := protected.Group("/school")
-	admin.Use(middleware.RequireRoles(string(models.RoleAdmin), string(models.RoleKepalaSekolah)))
+	admin.Use(middleware.RequireRoles(string(models.RoleAdmin)))
 	admin.PUT("", ctl.Update)
 	admin.POST("/logo", ctl.UploadLogo)
 	admin.DELETE("/logo", ctl.DeleteLogo)

@@ -13,7 +13,7 @@ func RegisterClassLevel(rg *gin.RouterGroup, ctl *controllers.ClassLevelControll
 	g.GET("", ctl.GetAll)
 	g.GET("/:id", ctl.GetByID)
 
-	admin := middleware.RequireRoles(string(models.RoleAdmin), string(models.RoleKepalaSekolah))
+	admin := middleware.RequireRoles(string(models.RoleAdmin))
 	g.POST("", admin, ctl.Create)
 	g.PUT("/:id", admin, ctl.Update)
 	g.DELETE("/:id", admin, ctl.Delete)

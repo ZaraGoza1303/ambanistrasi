@@ -149,18 +149,18 @@ func TestLoginValidationError(t *testing.T) {
 	}
 }
 
-func TestServiceStubMengembalikan501(t *testing.T) {
+func TestSubjectManagementRequiresAdmin(t *testing.T) {
 	app := newTestApp()
 
-	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleAdmin))
+	pair, err := app.jwt.GenerateTokenPair(uuid.New(), string(models.RoleGuru))
 	if err != nil {
 		t.Fatalf("gagal membuat token: %v", err)
 	}
 
-	rec := doRequest(t, app, http.MethodGet, "/api/subjects", "", pair.AccessToken)
+	rec := doRequest(t, app, http.MethodPost, "/api/subjects", `{}`, pair.AccessToken)
 
-	if rec.Code != http.StatusNotImplemented {
-		t.Fatalf("expected 501, got %d: %s", rec.Code, rec.Body.String())
+	if rec.Code != http.StatusForbidden {
+		t.Fatalf("expected 403, got %d: %s", rec.Code, rec.Body.String())
 	}
 
 	if res := decodeResponse(t, rec); res.Success {

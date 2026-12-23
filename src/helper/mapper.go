@@ -5,6 +5,18 @@ import (
 	"ambanistrasi/src/models"
 )
 
+func ToSubjectResponse(subject *models.Subject) *dto.SubjectResponse {
+	return &dto.SubjectResponse{
+		ID:          subject.ID,
+		Code:        subject.Code,
+		Name:        subject.Name,
+		Description: subject.Description,
+		IsActive:    subject.IsActive,
+		CreatedAt:   subject.CreatedAt,
+		UpdatedAt:   subject.UpdatedAt,
+	}
+}
+
 func ToClassroomResponse(classroom *models.Classroom) *dto.ClassroomResponse {
 	return &dto.ClassroomResponse{
 		ID:                classroom.ID,

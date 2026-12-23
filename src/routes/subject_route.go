@@ -2,6 +2,8 @@ package routes
 
 import (
 	"ambanistrasi/src/controllers"
+	"ambanistrasi/src/middleware"
+	"ambanistrasi/src/models"
 
 	"github.com/gin-gonic/gin"
 )
@@ -9,8 +11,10 @@ import (
 func RegisterSubject(rg *gin.RouterGroup, ctl *controllers.SubjectController) {
 	g := rg.Group("/subjects")
 	g.GET("", ctl.GetAll)
-	g.POST("", ctl.Create)
 	g.GET("/:id", ctl.GetByID)
-	g.PUT("/:id", ctl.Update)
-	g.DELETE("/:id", ctl.Delete)
+
+	admin := middleware.RequireRoles(string(models.RoleAdmin))
+	g.POST("", admin, ctl.Create)
+	g.PUT("/:id", admin, ctl.Update)
+	g.DELETE("/:id", admin, ctl.Delete)
 }
